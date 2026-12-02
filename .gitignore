@@ -1,0 +1,46 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Environment / secrets — never publish
+.env
+.env.*
+!.env.example
+!**/.env.example
+backend/.env
+
+# Media / backups / local DB
+backend/media/
+backend/backups/
+backend/db.sqlite3
+*.dump
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Celery
+celerybeat-schedule
+celerybeat-schedule.db
+
+# Local packaging / USB duplicates (not source of truth)
+submission/
+_usb_stage/
+
+# Local helper caches
+docs/fydp/__pycache__/
+*.pyc

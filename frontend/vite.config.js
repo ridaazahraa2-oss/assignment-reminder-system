@@ -1,0 +1,15 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: {
+      "/api": "http://127.0.0.1:8000",
+      "/media": "http://127.0.0.1:8000",
+      // Django admin only — do not catch SPA routes /admin-login or /admin-panel
+      "^/admin(?!-(login|panel))": "http://127.0.0.1:8000",
+    },
+  },
+});

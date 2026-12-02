@@ -1,0 +1,35 @@
+# Portable run: copy this project folder (including backend/db.sqlite3 and
+# backend/media) to a USB drive. On another PC, install Docker Desktop, then:
+#   docker compose -f docker-compose.usb.yml up --build
+# Open http://localhost:5173
+# Python, Node, and PostgreSQL are inside the containers. Redis is not required.
+
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             gunicorn ars.wsgi:application --bind 0.0.0.0:8000 --workers 1"
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: sqlite:////app/db.sqlite3
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/db.sqlite3:/app/db.sqlite3
+      - ./backend/media:/app/media
+      - ./backend/backups:/app/backups
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
